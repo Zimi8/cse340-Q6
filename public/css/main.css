@@ -175,3 +175,27 @@ footer {
     background-color: #d1ecf1;
     border-color: #bee5eb;
 }
+
+
+.users-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    background-color: #ffffff;
+}
+
+.users-table th,
+.users-table td {
+    text-align: left;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #d9e2e5;
+}
+
+.users-table th {
+    background-color: #005b6a;
+    color: #ffffff;
+}
+
+.users-table tbody tr:nth-child(even) {
+    background-color: #f4f8f9;
+}

@@ -5,5 +5,9 @@
     <h2>Dashboard</h2>
     <p>Name: <%= name %></p>
     <p>Username: <%= email %></p>
+
+    <% if (user && user.role_name === 'admin') { %>
+        <p><a href="/users">View All Registered Users</a></p>
+    <% } %>
 </main>
 <%- include('partials/footer') %>
