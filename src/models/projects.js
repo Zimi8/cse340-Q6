@@ -92,11 +92,64 @@ const updateProject = async (projectId, title, description, location, date, orga
     return result.rows[0].project_id;
 };
 
+const addVolunteer = async (userId, projectId) => {
+    const query = `
+        INSERT INTO project_volunteer (project_id, user_id)
+        VALUES ($1, $2)
+        ON CONFLICT (project_id, user_id) DO NOTHING
+        RETURNING project_id, user_id;
+    `;
+    const queryParams = [projectId, userId];
+    const result = await db.query(query, queryParams);
+    return result.rows.length > 0;
+};
+
+const removeVolunteer = async (userId, projectId) => {
+    const query = `
+        DELETE FROM project_volunteer
+        WHERE project_id = $1 AND user_id = $2
+        RETURNING project_id, user_id;
+    `;
+    const queryParams = [projectId, userId];
+    const result = await db.query(query, queryParams);
+    return result.rows.length > 0;
+};
+
+const isUserVolunteer = async (userId, projectId) => {
+    const query = `
+        SELECT 1
+        FROM project_volunteer
+        WHERE project_id = $1 AND user_id = $2;
+    `;
+    const queryParams = [projectId, userId];
+    const result = await db.query(query, queryParams);
+    return result.rows.length > 0;
+};
+
+const getVolunteerProjectsByUserId = async (userId) => {
+    const query = `
+        SELECT p.project_id, p.title, p.description, p.location, p.date,
+               p.organization_id, o.name AS organization_name
+        FROM project_volunteer pv
+        JOIN service_project p ON pv.project_id = p.project_id
+        JOIN organization o ON p.organization_id = o.organization_id
+        WHERE pv.user_id = $1
+        ORDER BY p.date ASC;
+    `;
+    const queryParams = [userId];
+    const result = await db.query(query, queryParams);
+    return result.rows;
+};
+
 export {
     getAllProjects,
     getProjectsByOrganizationId,
     getUpcomingProjects,
     getProjectDetails,
     createProject,
-    updateProject
+    updateProject,
+    addVolunteer,
+    removeVolunteer,
+    isUserVolunteer,
+    getVolunteerProjectsByUserId
 };

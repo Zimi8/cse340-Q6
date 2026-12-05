@@ -2,12 +2,39 @@
 <main>
     <h1><%= title %></h1>
 
-    <h2>Dashboard</h2>
-    <p>Name: <%= name %></p>
-    <p>Username: <%= email %></p>
+    <section class="dashboard-profile">
+        <h2>Account Details</h2>
+        <p><strong>Name:</strong> <%= name %></p>
+        <p><strong>Username:</strong> <%= email %></p>
 
-    <% if (user && user.role_name === 'admin') { %>
-        <p><a href="/users">View All Registered Users</a></p>
-    <% } %>
+        <% if (user && user.role_name === 'admin') { %>
+            <p class="admin-link"><a href="/users">View All Registered Users</a></p>
+        <% } %>
+    </section>
+
+    <section class="volunteer-dashboard-section">
+        <h2>Your Volunteer Projects</h2>
+
+        <% if (volunteerProjects && volunteerProjects.length > 0) { %>
+            <ul class="volunteer-list">
+                <% volunteerProjects.forEach(project => { %>
+                    <li class="volunteer-item">
+                        <div class="volunteer-info">
+                            <strong><a href="/project/<%= project.project_id %>"><%= project.title %></a></strong>
+                            <span>
+                                <%= project.organization_name %> |
+                                <%= new Date(project.date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' }) %>
+                            </span>
+                        </div>
+                        <a href="/project/<%= project.project_id %>/remove-volunteer?from=dashboard" class="btn-remove">
+                            Remove
+                        </a>
+                    </li>
+                <% }); %>
+            </ul>
+        <% } else { %>
+            <p>You are not volunteering for any projects yet. <a href="/projects">Browse upcoming service projects</a>.</p>
+        <% } %>
+    </section>
 </main>
 <%- include('partials/footer') %>

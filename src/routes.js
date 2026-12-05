@@ -16,7 +16,9 @@ import {
     processNewProjectForm,
     showEditProjectForm,
     processEditProjectForm,
-    projectValidation
+    projectValidation,
+    processAddVolunteer,
+    processRemoveVolunteer
 } from './controllers/projects.js';
 import {
     showCategoriesPage,
@@ -60,6 +62,8 @@ router.get('/new-project', requireRole('admin'), showNewProjectForm);
 router.post('/new-project', requireRole('admin'), projectValidation, processNewProjectForm);
 router.get('/edit-project/:id', requireRole('admin'), showEditProjectForm);
 router.post('/edit-project/:id', requireRole('admin'), projectValidation, processEditProjectForm);
+router.get('/project/:id/volunteer', requireLogin, processAddVolunteer);
+router.get('/project/:id/remove-volunteer', requireLogin, processRemoveVolunteer);
 router.get('/project/:id', showProjectDetailsPage);
 
 // Category routes

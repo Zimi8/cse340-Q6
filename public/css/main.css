@@ -1,41 +1,11 @@
-html, body {
-    background-color: lightblue;
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 20px;
-}
-
-body {
-    nav {
-        ul {
-            list-style-type: none;
-            padding: 0;
-        }
-
-        li {
-            display: inline;
-            margin-right: 15px;
-        }
-
-        a {
-            text-decoration: none;
-            color: #333;
-            font-weight: bold;
-
-            &:hover {
-                color: #0066cc;
-            }
-        }
-    }
-}
-
-
 :root {
     --primary-color: #005f73;
     --secondary-color: #0a9396;
     --background-color: #f4f4f9;
     --text-color: #333333;
     --white: #ffffff;
+    --danger-color: #b02a37;
+    --danger-hover: #8f1d28;
 }
 
 * {
@@ -66,6 +36,15 @@ nav ul {
     justify-content: center;
     gap: 1.5rem;
     flex-wrap: wrap;
+    margin-bottom: 0;
+}
+
+nav li {
+    background: transparent;
+    margin-bottom: 0;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
 }
 
 nav a {
@@ -111,7 +90,7 @@ li {
     margin-bottom: 0.5rem;
     padding: 1rem;
     border-radius: 8px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
     display: flex;
     align-items: center;
     gap: 1rem;
@@ -143,9 +122,14 @@ footer {
         align-items: center;
         gap: 0.5rem;
     }
-    
+
     main {
         padding: 1rem;
+    }
+
+    .volunteer-item {
+        flex-direction: column;
+        align-items: flex-start;
     }
 }
 
@@ -155,27 +139,30 @@ footer {
     border: 1px solid transparent;
     border-radius: 4px;
 }
+
 .alert.success {
     color: #155724;
     background-color: #d4edda;
     border-color: #c3e6cb;
 }
+
 .alert.error {
     color: #721c24;
     background-color: #f8d7da;
     border-color: #f5c6cb;
 }
+
 .alert.warning {
     color: #856404;
     background-color: #fff3cd;
     border-color: #ffeeba;
 }
+
 .alert.info {
     color: #0c5460;
     background-color: #d1ecf1;
     border-color: #bee5eb;
 }
-
 
 .users-table {
     width: 100%;
@@ -198,4 +185,74 @@ footer {
 
 .users-table tbody tr:nth-child(even) {
     background-color: #f4f8f9;
+}
+
+.volunteer-section {
+    margin: 1.5rem 0;
+    padding: 1rem 1.25rem;
+    background-color: var(--white);
+    border-left: 4px solid var(--secondary-color);
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.volunteer-status {
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 0.75rem;
+}
+
+.btn-volunteer,
+.btn-remove {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--white);
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.btn-volunteer {
+    background-color: var(--secondary-color);
+}
+
+.btn-volunteer:hover {
+    background-color: var(--primary-color);
+}
+
+.btn-remove {
+    background-color: var(--danger-color);
+}
+
+.btn-remove:hover {
+    background-color: var(--danger-hover);
+}
+
+.admin-actions {
+    margin-top: 1.5rem;
+}
+
+.dashboard-profile,
+.volunteer-dashboard-section {
+    margin-bottom: 2rem;
+}
+
+.admin-link {
+    margin-top: 0.75rem;
+}
+
+.volunteer-item {
+    justify-content: space-between;
+}
+
+.volunteer-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.volunteer-info span {
+    font-size: 0.9rem;
+    color: #555555;
 }

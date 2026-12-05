@@ -17,9 +17,30 @@
         <a href="/organization/<%= projectDetails.organization_id %>"><%= projectDetails.organization_name %></a>
     </p>
 
+    <% if (user) { %>
+        <div class="volunteer-section">
+            <% if (isVolunteer) { %>
+                <p class="volunteer-status">You are volunteering for this project.</p>
+                <p>
+                    <a href="/project/<%= projectDetails.project_id %>/remove-volunteer" class="btn-remove">
+                        Remove yourself as a volunteer
+                    </a>
+                </p>
+            <% } else { %>
+                <p>
+                    <a href="/project/<%= projectDetails.project_id %>/volunteer" class="btn-volunteer">
+                        Volunteer for this project
+                    </a>
+                </p>
+            <% } %>
+        </div>
+    <% } %>
+
     <% if (user && user.role_name === 'admin') { %>
-        <p><a href="/edit-project/<%= projectDetails.project_id %>">Edit Project</a></p>
-        <p><a href="/assign-categories/<%= projectDetails.project_id %>">Edit Categories</a></p>
+        <div class="admin-actions">
+            <p><a href="/edit-project/<%= projectDetails.project_id %>">Edit Project</a></p>
+            <p><a href="/assign-categories/<%= projectDetails.project_id %>">Edit Categories</a></p>
+        </div>
     <% } %>
 </main>
 <%- include('partials/footer') %>
